@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate CursorHalo multi-resolution Windows icons.
+"""Generate ZaYuCursorHalo multi-resolution Windows icons.
 
 The app ships one icon group for the active state and one for paused. Windows
 uses different sizes for the desktop, Explorer, Alt+Tab and the notification
@@ -145,7 +145,7 @@ def preview(active: dict[int, Image.Image], paused: dict[int, Image.Image]) -> N
     canvas = Image.new("RGB", (920, 400), (242, 244, 248))
     draw = ImageDraw.Draw(canvas)
     draw.rectangle((0, 0, 460, 400), fill=(24, 28, 38))
-    draw.text((20, 16), "CursorHalo active / paused", fill=(230, 235, 245))
+    draw.text((20, 16), "ZaYuCursorHalo active / paused", fill=(230, 235, 245))
     draw.text((480, 16), "Light desktop", fill=(40, 45, 55))
     x = 24
     for size in (128, 64, 48, 32, 24, 16):
@@ -155,7 +155,7 @@ def preview(active: dict[int, Image.Image], paused: dict[int, Image.Image]) -> N
         canvas.paste(paused[size], (x, 240), paused[size])
         draw.text((x, 48), str(size), fill=(170, 180, 200))
         draw.text((x + 36, 238), "pause", fill=(170, 180, 200))
-    canvas.save(ARTIFACTS / "p4-icon-preview.png")
+    canvas.save(ARTIFACTS / "icon-preview.png")
 
 
 def main() -> None:

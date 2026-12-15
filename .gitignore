@@ -15,4 +15,4 @@ release/
 *.zip
 *.dmp
 config.ini
-/docs/
+screenshots/

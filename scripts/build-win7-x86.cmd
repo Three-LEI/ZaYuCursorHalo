@@ -31,4 +31,14 @@ if errorlevel 1 (
     echo Win7 compatibility gate failed. Build rejected.
     exit /b 4
 )
+if exist "%ROOT%\build\win7-x86\Release\ZaYuCursorHaloTests.exe" (
+    echo Running unit tests...
+    "%ROOT%\build\win7-x86\Release\ZaYuCursorHaloTests.exe"
+    if errorlevel 1 (
+        echo.
+        echo Unit tests failed. Build rejected.
+        exit /b 5
+    )
+    copy /y "%ROOT%\build\win7-x86\Release\ZaYuCursorHaloTests.exe" "%ROOT%\dist\ZaYuCursorHaloTests.exe" >nul
+)
 echo Built: %ROOT%\dist\ZaYuCursorHalo.exe

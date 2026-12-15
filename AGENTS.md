@@ -25,9 +25,9 @@
 6. 新增功能必须更新 README/相关文档，并明确标注真实 Win7 验证状态；未实测不能写“已兼容”。
 7. 修改后运行冒烟测试：
 
-   ```powershell
-   tools\p0-smoke.ps1 -Exe dist\ZaYuCursorHalo.exe
-   ```
+```powershell
+tools\smoke-test.ps1 -Exe dist\ZaYuCursorHalo.exe
+```
 
 8. 保留署名：`three-lei × DeepSeek`。
 
